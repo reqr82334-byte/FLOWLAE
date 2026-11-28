@@ -2,7 +2,7 @@ import asyncio, os, json
 import aiohttp
 from aiogram import Bot, Dispatcher
 from aiogram.filters import Command
-from aiogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
+from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
 from dotenv import load_dotenv
 load_dotenv()
 TOKEN=os.getenv("BOT_TOKEN","")
@@ -20,7 +20,7 @@ async def api(method,path,payload=None):
             return data
 @dp.message(Command("start"))
 async def start(m:Message):
-    kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="Открыть FLOWLAE",web_app=WebAppInfo(url=MINIAPP_URL))]])
+    kb=ReplyKeyboardMarkup(keyboard=[[KeyboardButton(text="🛍 Открыть FLOWLAE",web_app=WebAppInfo(url=MINIAPP_URL))]],resize_keyboard=True,is_persistent=True)
     if allowed(m):
         await m.answer("FLOWLAE — магазин\n\nАдмин-команды:\n/orders — заказы\n/products — товары\n/add_product Название | категория | цена | описание\n/edit_product ID | Название | категория | цена | описание\n/hide_product ID\n/show_product ID\n/delete_product ID\n/status ID | awaiting_payment\n\nОткрой Mini App кнопкой ниже для просмотра витрины.",reply_markup=kb)
     else:
