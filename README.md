@@ -31,3 +31,8 @@ awaiting_payment → paid → purchased → at_warehouse → shipped → deliver
 
 ## Безопасность
 Реальные токены, пароли, API-ключи, реквизиты и персональные данные не добавлять в GitHub. Используйте локальные .env и секреты хостинга. Не публикуйте Telegram bot token в переписке.
+
+
+## Telegram Mini App catalog
+
+The `miniapp/` folder contains the Telegram Mini App storefront. It currently uses an extracted static catalog of 42 Telegram post records in `miniapp/catalog.js`. Prices and names are sourced from the Telegram export. Product photos are not yet hosted in the repository, so product cards currently use visual placeholders. The app is a prototype; order submissions are passed to the bot and require a deployed bot with `MINIAPP_URL` configured. The catalog is not yet connected to the backend API/database.
