@@ -1,14 +1,15 @@
-import asyncio, os
+import asyncio, os, json
 import aiohttp
 from aiogram import Bot, Dispatcher
 from aiogram.filters import Command
-from aiogram.types import Message
+from aiogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 from dotenv import load_dotenv
 load_dotenv()
 TOKEN=os.getenv("BOT_TOKEN","")
 ADMIN_ID=int(os.getenv("ADMIN_TELEGRAM_ID","0"))
 API=os.getenv("API_BASE_URL","http://127.0.0.1:8000").rstrip("/")
 KEY=os.getenv("ADMIN_API_KEY","")
+MINIAPP_URL=os.getenv("MINIAPP_URL","https://reqr82334-byte.github.io/FLOWLAE/miniapp/")
 dp=Dispatcher()
 def allowed(m): return bool(ADMIN_ID and m.from_user and m.from_user.id==ADMIN_ID)
 async def api(method,path,payload=None):
@@ -19,8 +20,27 @@ async def api(method,path,payload=None):
             return data
 @dp.message(Command("start"))
 async def start(m:Message):
-    if not allowed(m): return await m.answer("Доступ только для администратора.")
-    await m.answer("FLOWLAE ADMIN\n/orders — заказы\n/products — товары\n/add_product Название | категория | цена | описание\n/edit_product ID | Название | категория | цена | описание\n/hide_product ID\n/show_product ID\n/delete_product ID\n/status ID | awaiting_payment\nСтатусы: awaiting_payment, paid, purchased, at_warehouse, shipped, delivered")
+    kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="Открыть FLOWLAE",web_app=WebAppInfo(url=MINIAPP_URL))]])
+    if allowed(m):
+        await m.answer("FLOWLAE — магазин\n\nАдмин-команды:\n/orders — заказы\n/products — товары\n/add_product Название | категория | цена | описание\n/edit_product ID | Название | категория | цена | описание\n/hide_product ID\n/show_product ID\n/delete_product ID\n/status ID | awaiting_payment\n\nОткрой Mini App кнопкой ниже для просмотра витрины.",reply_markup=kb)
+    else:
+        await m.answer("Добро пожаловать в FLOWLAE!\nВыбирай товары в каталоге, добавляй в корзину и отправляй заявку прямо здесь.",reply_markup=kb)
+@dp.message(lambda m: m.web_app_data is not None)
+async def webapp_data(m:Message):
+    try:
+        payload=json.loads(m.web_app_data.data)
+        if payload.get("type")!="order_request": return
+        user=m.from_user
+        cart=payload.get("cart",[])
+        lines=[f"🛍 Новая заявка из FLOWLAE Mini App",f"Имя: {payload.get('name','—')}",f"Контакт: {payload.get('contact','—')}",f"Telegram: @{user.username}" if user.username else f"Telegram ID: {user.id}"]
+        for item in cart[:20]:
+            lines.append(f"• {item.get('title','Товар')} / {item.get('size','—')} — {item.get('price',0)} ₽")
+        lines.append("Пожалуйста, свяжитесь с клиентом для подтверждения заказа.")
+        if ADMIN_ID: await m.bot.send_message(ADMIN_ID,"\n".join(lines))
+        await m.answer("Заявка отправлена! Менеджер FLOWLAE свяжется с вами.")
+    except Exception as e:
+        await m.answer("Не удалось отправить заявку. Попробуйте ещё раз или напишите менеджеру.")
+        print("Mini App order error:",e)
 @dp.message(Command("orders"))
 async def orders(m:Message):
     if not allowed(m): return
