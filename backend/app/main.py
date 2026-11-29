@@ -37,25 +37,60 @@ async def public_request(request: Request):
     data = await request.json()
     name = str(data.get("name", "")).strip()[:180]
     contact = str(data.get("contact", "")).strip()[:180]
-    product = str(data.get("product", "Заявка с сайта")).strip()[:300]
-    comment = str(data.get("comment", "")).strip()[:2000]
+    address = str(data.get("address", "")).strip()[:500]
+    note = str(data.get("note", "")).strip()[:2000]
+    height = str(data.get("height", "")).strip()[:20]
+    weight = str(data.get("weight", "")).strip()[:20]
+    insole = str(data.get("insole", "")).strip()[:20]
+    cart = data.get("cart", [])
     if not name or not contact:
         raise HTTPException(400, "Укажите имя и контакт")
+    if not isinstance(cart, list) or not cart:
+        product = str(data.get("product", "Заявка FLOWLAE")).strip()[:300]
+        cart = [{"title": product, "size": "", "quantity": 1, "price": 0}]
+    cart = [x for x in cart[:20] if isinstance(x, dict)]
+    if not cart:
+        raise HTTPException(400, "Корзина пуста")
+    total = 0
+    lines = ["🛍 <b>НОВАЯ ЗАЯВКА FLOWLAE</b>", f"👤 <b>Имя:</b> {name}", f"📞 <b>Контакт:</b> {contact}"]
+    if address:
+        lines.append(f"📦 <b>Адрес доставки:</b> {address}")
+    if height or weight:
+        lines.append(f"📏 <b>Рост:</b> {height or '—"} см · <b>Вес:</b> {weight or "—"} кг")
+    if insole:
+        lines.append(f"👟 <b>Длина стельки:</b> {insole} см")
+    lines += ["", "<b>Состав заказа:</b>"]
     db = SessionLocal()
+    saved_ids = []
     try:
-        row = Order(customer_name=name, contact=contact, product_name=product, comment=comment, quantity=1, total_rub=0)
-        db.add(row)
+        for item in cart:
+            title = str(item.get("title", "Товар"))[:300]
+            variant = str(item.get("size", ""))[:100]
+            quantity = max(1, min(100, int(item.get("quantity", 1) or 1)))
+            price = max(0, int(float(item.get("price", 0) or 0)))
+            subtotal = price * quantity
+            total += subtotal
+            row = Order(customer_name=name, contact=contact, address=address, product_name=title, variant=variant, quantity=quantity, comment=note, total_rub=subtotal)
+            db.add(row)
+            db.flush()
+            saved_ids.append(row.id)
+            lines.append(f"• <b>{title}</b> · Размер: {variant or '—'} · {quantity} шт. × {price} ₽ = <b>{subtotal} ₽</b>")
         db.commit()
-        db.refresh(row)
-        order_id = row.id
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()
+    lines += ["", f"💰 <b>Итого: {total} ₽</b>"]
+    if note:
+        lines.append(f"💬 <b>Комментарий:</b> {note}")
+    lines.append("🧾 <b>Записи в системе:</b> " + ", ".join(f"#{i}" for i in saved_ids))
     if bot and ADMIN_ID:
         try:
-            await bot.send_message(ADMIN_ID, f"🛍 Новая заявка FLOWLAE #{order_id}\\nТовар: {product}\\nИмя: {name}\\nКонтакт: {contact}\\nКомментарий: {comment or '—'}")
+            await bot.send_message(ADMIN_ID, "\\n".join(lines), parse_mode="HTML")
         except Exception as exc:
             print("Public order Telegram notify failed:", repr(exc))
-    return {"ok": True, "order_id": order_id}
+    return {"ok": True, "order_id": saved_ids[0], "order_ids": saved_ids, "total": total}
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 ADMIN_ID = int(os.getenv("ADMIN_TELEGRAM_ID", "0") or "0")
