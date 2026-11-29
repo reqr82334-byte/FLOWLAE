@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: flowlae-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_API_KEY
+        sync: false
+  - type: worker
+    name: flowlae-telegram-bot
+    runtime: python
+    plan: starter
+    rootDir: bot
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_TELEGRAM_ID
+        value: "1301722486"
+      - key: API_BASE_URL
+        fromService:
+          type: web
+          name: flowlae-api
+          property: host
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: MINIAPP_URL
+        value: https://reqr82334-byte.github.io/FLOWLAE/miniapp/
