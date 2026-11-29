@@ -39,7 +39,26 @@ async def webapp_data(m:Message):
         for item in cart[:20]:
             lines.append(f"• {item.get('title','Товар')} / {item.get('size','—')} — {item.get('price',0)} ₽")
         lines.append("Пожалуйста, свяжитесь с клиентом для подтверждения заказа.")
-        if ADMIN_ID: await m.bot.send_message(ADMIN_ID,"\n".join(lines))
+        # Persist each cart line as a separate backend order when the API is reachable.
+        saved_ids=[]
+        for item in cart[:20]:
+            if not isinstance(item,dict): continue
+            try:
+                order=await api("POST","/api/orders",{
+                    "customer_name":payload.get("name","Покупатель"),
+                    "contact":payload.get("contact","—"),
+                    "product_name":item.get("title","Товар"),
+                    "variant":item.get("size",""),
+                    "quantity":1,
+                    "comment":payload.get("note",""),
+                    "total_rub":int(item.get("price",0) or 0)
+                })
+                saved_ids.append(order.get("id"))
+            except Exception as save_error:
+                print("Order persistence failed:",save_error)
+        if saved_ids: lines.append("Сохранено в backend: "+", ".join("#"+str(i) for i in saved_ids))
+        else: lines.append("⚠️ Backend недоступен: заявка только в Telegram")
+        if ADMIN_ID: await m.bot.send_message(ADMIN_ID,"\\n".join(lines))
         await m.answer("Заявка отправлена! Менеджер FLOWLAE свяжется с вами.")
     except Exception as e:
         await m.answer("Не удалось отправить заявку. Попробуйте ещё раз или напишите менеджеру.")
