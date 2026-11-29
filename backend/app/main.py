@@ -115,9 +115,9 @@ async def webapp_data(message: Message):
         if payload.get("height") or payload.get("weight"):
             lines.append(f"Рост: {payload.get('height', '—')} см · Вес: {payload.get('weight', '—')} кг")
         if payload.get("insole"):
-            lines.append(f"Длина стельки: {payload.get('insole")} см")
+            lines.append(f"Длина стельки: {payload.get('insole', '—')} см")
         if payload.get("note"):
-            lines.append(f"Комментарий: {payload.get('note")}")
+            lines.append(f"Комментарий: {payload.get('note', '—')}")")
         lines.append(f"Итого: {total} ₽")
         db = SessionLocal()
         saved_ids = []
