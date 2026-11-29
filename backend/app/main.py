@@ -69,7 +69,7 @@ async def admin_products(message: Message):
     db = SessionLocal()
     try:
         rows = db.query(Product).filter(Product.is_active == True).order_by(Product.id.desc()).limit(40).all()
-        await message.answer("\\n".join(f"#{p.id} {p.name} · {p.price_rub} ₽" for p in rows) or "Активных товаров нет.")
+        await message.answer("\n".join(f"#{p.id} {p.name} · {p.price_rub} ₽" for p in rows) or "Активных товаров нет.")
     finally:
         db.close()
 
