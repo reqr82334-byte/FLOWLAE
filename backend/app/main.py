@@ -62,6 +62,44 @@ async def admin_orders(message: Message):
     finally:
         db.close()
 
+@dp.message(Command("products"))
+async def admin_products(message: Message):
+    if not is_admin(message):
+        return
+    db = SessionLocal()
+    try:
+        rows = db.query(Product).filter(Product.is_active == True).order_by(Product.id.desc()).limit(40).all()
+        await message.answer("\\n".join(f"#{p.id} {p.name} · {p.price_rub} ₽" for p in rows) or "Активных товаров нет.")
+    finally:
+        db.close()
+
+@dp.message(Command("status"))
+async def admin_status(message: Message):
+    if not is_admin(message):
+        return
+    try:
+        parts = [x.strip() for x in message.text.partition(" ")[2].split("|", 1)]
+        if len(parts) != 2 or not parts[0].isdigit():
+            await message.answer("Формат: /status ID | awaiting_payment/paid/purchased/at_warehouse/shipped/delivered")
+            return
+        allowed = {"awaiting_payment", "paid", "purchased", "at_warehouse", "shipped", "delivered"}
+        if parts[1] not in allowed:
+            await message.answer("Неизвестный статус.")
+            return
+        db = SessionLocal()
+        try:
+            order = db.get(Order, int(parts[0]))
+            if not order:
+                await message.answer("Заказ не найден.")
+                return
+            order.status = parts[1]
+            db.commit()
+            await message.answer(f"Заказ #{order.id}: статус изменён на {order.status}")
+        finally:
+            db.close()
+    except Exception as exc:
+        await message.answer(f"Ошибка: {exc}")
+
 @dp.message(lambda m: m.web_app_data is not None)
 async def webapp_data(message: Message):
     try:
