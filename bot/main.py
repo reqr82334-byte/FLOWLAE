@@ -33,6 +33,9 @@ async def webapp_data(m:Message):
         user=m.from_user
         cart=payload.get("cart",[])
         lines=[f"🛍 Новая заявка из FLOWLAE Mini App",f"Имя: {payload.get('name','—')}",f"Контакт: {payload.get('contact','—')}",f"Telegram: @{user.username}" if user.username else f"Telegram ID: {user.id}"]
+        if payload.get("note"): lines.append(f"Комментарий: {payload.get('note')}")
+        total=sum(int(item.get("price",0) or 0) for item in cart if isinstance(item,dict))
+        lines.append(f"Итого по корзине: {total} ₽")
         for item in cart[:20]:
             lines.append(f"• {item.get('title','Товар')} / {item.get('size','—')} — {item.get('price',0)} ₽")
         lines.append("Пожалуйста, свяжитесь с клиентом для подтверждения заказа.")
