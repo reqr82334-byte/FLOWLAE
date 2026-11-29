@@ -46,7 +46,7 @@ function checkout(){
   try{tg.sendData(JSON.stringify(payload));cart=[];save();render();closeModal();tg?.HapticFeedback?.notificationOccurred?.("success")}catch(err){console.error(err);tg?.showAlert?.("Ошибка отправки. Попробуйте ещё раз")}
  };
 }
-el("content").addEventListener("click",e=>{
+window.FLOWLAE_CHECKOUT=checkout;\nel("content").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.pick)openProduct(Number(b.dataset.pick));
  else if(b.dataset.fav){const id=Number(b.dataset.fav);favorites.includes(id)?favorites=favorites.filter(x=>x!==id):favorites.push(id);render()}
