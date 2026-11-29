@@ -45,7 +45,7 @@ def is_admin(message: Message):
 @dp.message(Command("start"))
 async def start(message: Message):
     kb = ReplyKeyboardMarkup(keyboard=[[KeyboardButton(text="🛍 Открыть FLOWLAE", web_app=WebAppInfo(url=MINIAPP_URL))]], resize_keyboard=True, is_persistent=True)
-    welcome = "FLOWLAE — магазин\n/orders — последние заказы\nОткрой Mini App кнопкой ниже." if is_admin(message) else "Добро пожаловать в FLOWLAE! Выбирай товары в каталоге и отправляй заявку."
+    welcome = "FLOWLAE — магазин\n/orders — последние заказы\n/products — товары\n/status ID | статус — обновить статус\nОткрой Mini App кнопкой ниже." if is_admin(message) else "Добро пожаловать в FLOWLAE! Выбирай товары в каталоге и отправляй заявку."
     await message.answer(welcome, reply_markup=kb)
 
 @dp.message(Command("orders"))
