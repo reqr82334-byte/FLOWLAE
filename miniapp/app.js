@@ -1,6 +1,8 @@
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();tg?.setHeaderColor?.("#171717");tg?.setBackgroundColor?.("#171717");
 const items=window.FLOWLAE_PRODUCTS||[];
-let tab="catalog",cat="all",search="";const content=document.querySelector("#content");\nconst safeLoad=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};let favorites=safeLoad("flowlae_favorites",[]),cart=safeLoad("flowlae_cart",[]);\nfunction persist(){try{localStorage.setItem("flowlae_favorites",JSON.stringify(favorites));localStorage.setItem("flowlae_cart",JSON.stringify(cart))}catch{}}
+let tab="catalog",cat="all",search="";const content=document.querySelector("#content");
+const safeLoad=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};let favorites=safeLoad("flowlae_favorites",[]),cart=safeLoad("flowlae_cart",[]);
+function persist(){try{localStorage.setItem("flowlae_favorites",JSON.stringify(favorites));localStorage.setItem("flowlae_cart",JSON.stringify(cart))}catch{}}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
 function rub(v){return Number(v||0).toLocaleString("ru-RU")+" ₽"}
 function cartCount(){return cart.reduce((s,c)=>s+c.quantity,0)}
