@@ -142,7 +142,10 @@ async def webapp_data(message: Message):
         if saved_ids:
             lines.append("Сохранено в заказах: " + ", ".join("#" + str(i) for i in saved_ids))
         if ADMIN_ID and bot:
-            await bot.send_message(ADMIN_ID, "\n".join(lines))
+            try:
+                await bot.send_message(ADMIN_ID, "\n".join(lines))
+            except Exception as notify_exc:
+                print("FLOWLAE admin notification failed:", repr(notify_exc))
         await message.answer("Заявка отправлена! Менеджер FLOWLAE свяжется с вами.")
     except Exception as exc:
         print("Mini App order error:", repr(exc))
