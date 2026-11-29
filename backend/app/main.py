@@ -112,8 +112,12 @@ async def webapp_data(message: Message):
         lines = ["🛍 Новая заявка FLOWLAE", f"Имя: {payload.get('name', '—')}", f"Контакт: {payload.get('contact', '—')}", f"Telegram: @{user.username}" if user.username else f"Telegram ID: {user.id}"]
         if payload.get("address"):
             lines.append(f"Адрес доставки: {payload.get('address')}")
+        if payload.get("height") or payload.get("weight"):
+            lines.append(f"Рост: {payload.get('height', '—')} см · Вес: {payload.get('weight', '—')} кг")
+        if payload.get("insole"):
+            lines.append(f"Длина стельки: {payload.get('insole")} см")
         if payload.get("note"):
-            lines.append(f"Комментарий: {payload.get('note')}")
+            lines.append(f"Комментарий: {payload.get('note")}")
         lines.append(f"Итого: {total} ₽")
         db = SessionLocal()
         saved_ids = []
