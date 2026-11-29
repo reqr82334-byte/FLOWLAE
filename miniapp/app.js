@@ -22,7 +22,7 @@ function render(){
   el("content").innerHTML=cart.length?'<div class="profilebox"><h2>Корзина</h2>'+cart.map((x,i)=>'<div class="cartline"><p><b>'+esc(x.title)+'</b><br>'+esc(x.size)+' · '+rub(x.price)+' × '+x.quantity+'</p><div><button data-dec="'+i+'">−</button> <button data-inc="'+i+'">+</button> <button data-remove="'+i+'">×</button></div></div>').join("")+'<h3>Итого: '+rub(total())+'</h3><button class="action" data-checkout>Оформить заказ</button></div>':'<div class="empty">Корзина пока пустая</div>';
  }else if(tab==="profile"){const u=tg?.initDataUnsafe?.user;el("content").innerHTML='<div class="profilebox"><h2>Профиль</h2><p>'+esc((u?.first_name||"Покупатель")+" "+(u?.last_name||""))+'</p><p class="muted">История заказов появится после подключения backend.</p></div>';
  }else el("content").innerHTML='<div class="profilebox"><h2>Бонусы FLOWLAE</h2><p>Бонусная программа будет подключена вместе с личным кабинетом.</p><h3>0 баллов</h3></div>';
- document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));save();
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));\n const checkoutButton=document.querySelector("[data-checkout]");if(checkoutButton)checkoutButton.onclick=checkout;\n save();
 }
 function openProduct(id){
  const p=items.find(x=>x.id===id);if(!p)return;const options=sizes(p);let selected=options[0];
@@ -53,7 +53,7 @@ el("content").addEventListener("click",e=>{
  else if(b.dataset.remove!==undefined){cart.splice(Number(b.dataset.remove),1);render()}
  else if(b.dataset.inc!==undefined){cart[Number(b.dataset.inc)].quantity++;render()}
  else if(b.dataset.dec!==undefined){cart[Number(b.dataset.dec)].quantity=Math.max(1,cart[Number(b.dataset.dec)].quantity-1);render()}
- else if(b.hasAttribute("data-checkout"))checkout();
+
 });
 el("chips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()});
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
