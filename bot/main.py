@@ -39,6 +39,7 @@ async def webapp_data(m:Message):
         for item in cart[:20]:
             lines.append(f"• {item.get('title','Товар')} / {item.get('size','—')} × {max(1,int(item.get('quantity',1) or 1))} — {int(item.get('price',0) or 0)*max(1,int(item.get('quantity',1) or 1))} ₽")
         lines.append("Пожалуйста, свяжитесь с клиентом для подтверждения заказа.")
+        lines.append("Статусы: /status ID | paid, purchased, at_warehouse, shipped, delivered, awaiting_payment")
         # Persist each cart line as a separate backend order when the API is reachable.
         saved_ids=[]
         for item in cart[:20]:
@@ -121,7 +122,7 @@ async def status(m):
         pid,value=fields(m.text.partition(" ")[2],2)
         o=await api("PATCH",f"/api/orders/{int(pid)}/status",{"status":value})
         await m.answer(f"Заказ #{o['id']}: {o['status']}")
-    except Exception as e: await m.answer(f"Формат: /status ID | статус\n{e}")
+    except Exception as e: await m.answer(f"Формат: /status ID | статус\nСтатусы: awaiting_payment, paid, purchased, at_warehouse, shipped, delivered\n{e}")
 async def main():
     if not TOKEN or not ADMIN_ID or not KEY: raise RuntimeError("Заполните BOT_TOKEN, ADMIN_TELEGRAM_ID и ADMIN_API_KEY в bot/.env")
     await dp.start_polling(Bot(TOKEN))
