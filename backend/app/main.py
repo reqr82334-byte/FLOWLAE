@@ -1,14 +1,20 @@
-from fastapi import FastAPI
+import json
+import os
+from pathlib import Path
+
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from .database import Base, engine
+from .database import Base, engine, SessionLocal
 from .config import settings
 from .routers import products, orders
-from .models import Product
-import json
-from pathlib import Path
+from .models import Product, Order
+from aiogram import Bot, Dispatcher
+from aiogram.filters import Command
+from aiogram.types import Message, Update, ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
+
 Base.metadata.create_all(bind=engine)
+
 def seed_catalog():
-    from .database import SessionLocal
     db = SessionLocal()
     try:
         if db.query(Product).count() == 0:
@@ -19,10 +25,109 @@ def seed_catalog():
                 db.commit()
     finally:
         db.close()
+
 seed_catalog()
-app = FastAPI(title="FLOWLAE API", version="0.1.0")
+app = FastAPI(title="FLOWLAE API", version="0.2.0")
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=False, allow_methods=["GET","POST","PATCH","DELETE"], allow_headers=["Content-Type","X-Admin-Key"])
 app.include_router(products.router, prefix="/api/products", tags=["products"])
 app.include_router(orders.router, prefix="/api/orders", tags=["orders"])
+
+BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+ADMIN_ID = int(os.getenv("ADMIN_TELEGRAM_ID", "0") or "0")
+WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "")
+MINIAPP_URL = os.getenv("MINIAPP_URL", "https://reqr82334-byte.github.io/FLOWLAE/miniapp/")
+dp = Dispatcher()
+bot = Bot(BOT_TOKEN) if BOT_TOKEN else None
+
+def is_admin(message: Message):
+    return bool(ADMIN_ID and message.from_user and message.from_user.id == ADMIN_ID)
+
+@dp.message(Command("start"))
+async def start(message: Message):
+    kb = ReplyKeyboardMarkup(keyboard=[[KeyboardButton(text="🛍 Открыть FLOWLAE", web_app=WebAppInfo(url=MINIAPP_URL))]], resize_keyboard=True, is_persistent=True)
+    welcome = "FLOWLAE — магазин\n/orders — последние заказы\nОткрой Mini App кнопкой ниже." if is_admin(message) else "Добро пожаловать в FLOWLAE! Выбирай товары в каталоге и отправляй заявку."
+    await message.answer(welcome, reply_markup=kb)
+
+@dp.message(Command("orders"))
+async def admin_orders(message: Message):
+    if not is_admin(message):
+        return
+    db = SessionLocal()
+    try:
+        rows = db.query(Order).order_by(Order.created_at.desc()).limit(15).all()
+        parts = []
+        for o in rows:
+            parts.append(f"#{o.id} {o.customer_name} · {o.contact}\n{o.product_name} · {o.total_rub} ₽ · {o.status}")
+        await message.answer("\n\n".join(parts) or "Заказов пока нет.")
+    finally:
+        db.close()
+
+@dp.message(lambda m: m.web_app_data is not None)
+async def webapp_data(message: Message):
+    try:
+        payload = json.loads(message.web_app_data.data)
+        if payload.get("type") != "order_request":
+            return
+        cart = payload.get("cart", [])
+        total = sum(int(item.get("price", 0) or 0) * max(1, int(item.get("quantity", 1) or 1)) for item in cart if isinstance(item, dict))
+        user = message.from_user
+        lines = ["🛍 Новая заявка FLOWLAE", f"Имя: {payload.get('name', '—')}", f"Контакт: {payload.get('contact', '—')}", f"Telegram: @{user.username}" if user.username else f"Telegram ID: {user.id}"]
+        if payload.get("address"):
+            lines.append(f"Адрес доставки: {payload.get('address')}")
+        if payload.get("note"):
+            lines.append(f"Комментарий: {payload.get('note')}")
+        lines.append(f"Итого: {total} ₽")
+        db = SessionLocal()
+        saved_ids = []
+        try:
+            for item in cart[:20]:
+                if not isinstance(item, dict):
+                    continue
+                qty = max(1, int(item.get("quantity", 1) or 1))
+                price = max(0, int(item.get("price", 0) or 0))
+                row = Order(customer_name=str(payload.get("name", "Покупатель"))[:180], contact=str(payload.get("contact", "—"))[:180], address=str(payload.get("address", "")), product_name=str(item.get("title", "Товар"))[:300], variant=str(item.get("size", ""))[:300], quantity=qty, comment=str(payload.get("note", "")), total_rub=price * qty)
+                db.add(row)
+                db.flush()
+                saved_ids.append(row.id)
+                size = row.variant or "—"
+                lines.append(f"• {row.product_name} / {size} × {qty} — {price * qty} ₽")
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
+        if saved_ids:
+            lines.append("Сохранено в заказах: " + ", ".join("#" + str(i) for i in saved_ids))
+        if ADMIN_ID and bot:
+            await bot.send_message(ADMIN_ID, "\n".join(lines))
+        await message.answer("Заявка отправлена! Менеджер FLOWLAE свяжется с вами.")
+    except Exception as exc:
+        print("Mini App order error:", repr(exc))
+        await message.answer("Не удалось отправить заявку. Попробуйте ещё раз или напишите менеджеру.")
+
+@app.on_event("startup")
+async def startup():
+    if bot and WEBHOOK_SECRET:
+        url = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/") + "/telegram/webhook"
+        if url.startswith("https://"):
+            await bot.set_webhook(url, secret_token=WEBHOOK_SECRET, allowed_updates=dp.resolve_used_update_types())
+
+@app.on_event("shutdown")
+async def shutdown():
+    if bot:
+        await bot.session.close()
+
+@app.post("/telegram/webhook")
+async def telegram_webhook(request: Request):
+    if not bot or not WEBHOOK_SECRET:
+        raise HTTPException(503, "Telegram bot is not configured")
+    if request.headers.get("X-Telegram-Bot-Api-Secret-Token") != WEBHOOK_SECRET:
+        raise HTTPException(403, "Invalid webhook secret")
+    update = Update.model_validate(await request.json(), context={"bot": bot})
+    await dp.feed_update(bot, update)
+    return {"ok": True}
+
 @app.get("/health")
-def health(): return {"status":"ok","service":"flowlae-api"}
+def health():
+    return {"status": "ok", "service": "flowlae-api-bot"}
