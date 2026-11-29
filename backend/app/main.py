@@ -56,7 +56,7 @@ async def public_request(request: Request):
     if address:
         lines.append(f"📦 <b>Адрес доставки:</b> {address}")
     if height or weight:
-        lines.append(f"📏 <b>Рост:</b> {height or '—"} см · <b>Вес:</b> {weight or "—"} кг")
+        lines.append(f"📏 <b>Рост:</b> {height if height else '—'} см · <b>Вес:</b> {weight if weight else '—'} кг")
     if insole:
         lines.append(f"👟 <b>Длина стельки:</b> {insole} см")
     lines += ["", "<b>Состав заказа:</b>"]
