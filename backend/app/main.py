@@ -10,7 +10,7 @@ from .routers import products, orders
 from .models import Product, Order
 from aiogram import Bot, Dispatcher
 from aiogram.filters import Command
-from aiogram.types import Message, Update, ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
+from aiogram.types import Message, Update, ReplyKeyboardMarkup, KeyboardButton, WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 
 Base.metadata.create_all(bind=engine)
 
@@ -105,8 +105,10 @@ def is_admin(message: Message):
 @dp.message(Command("start"))
 async def start(message: Message):
     kb = ReplyKeyboardMarkup(keyboard=[[KeyboardButton(text="🛍 Открыть FLOWLAE", web_app=WebAppInfo(url=MINIAPP_URL))]], resize_keyboard=True, is_persistent=True)
-    welcome = "FLOWLAE — магазин\n/orders — последние заказы\n/products — товары\n/status ID | статус — обновить статус\nОткрой Mini App кнопкой ниже." if is_admin(message) else "Добро пожаловать в FLOWLAE! Выбирай товары в каталоге и отправляй заявку."
-    await message.answer(welcome, reply_markup=kb)
+    inline_kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🛍 Открыть магазин", web_app=WebAppInfo(url=MINIAPP_URL))]])
+    welcome = "FLOWLAE — магазин\n/orders — последние заказы\n/products — товары\n/status ID | статус — обновить статус\nОткрой магазин кнопкой ниже." if is_admin(message) else "Добро пожаловать в FLOWLAE! Выбирай товары в каталоге и отправляй заявку."
+    await message.answer(welcome, reply_markup=inline_kb)
+    await message.answer("Кнопка магазина закреплена в меню ниже 👇", reply_markup=kb)
 
 @dp.message(Command("orders"))
 async def admin_orders(message: Message):
