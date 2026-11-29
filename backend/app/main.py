@@ -32,6 +32,31 @@ app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_cr
 app.include_router(products.router, prefix="/api/products", tags=["products"])
 app.include_router(orders.router, prefix="/api/orders", tags=["orders"])
 
+@app.post("/api/public-request")
+async def public_request(request: Request):
+    data = await request.json()
+    name = str(data.get("name", "")).strip()[:180]
+    contact = str(data.get("contact", "")).strip()[:180]
+    product = str(data.get("product", "Заявка с сайта")).strip()[:300]
+    comment = str(data.get("comment", "")).strip()[:2000]
+    if not name or not contact:
+        raise HTTPException(400, "Укажите имя и контакт")
+    db = SessionLocal()
+    try:
+        row = Order(customer_name=name, contact=contact, product_name=product, comment=comment, quantity=1, total_rub=0)
+        db.add(row)
+        db.commit()
+        db.refresh(row)
+        order_id = row.id
+    finally:
+        db.close()
+    if bot and ADMIN_ID:
+        try:
+            await bot.send_message(ADMIN_ID, f"🛍 Новая заявка FLOWLAE #{order_id}\\nТовар: {product}\\nИмя: {name}\\nКонтакт: {contact}\\nКомментарий: {comment or '—'}")
+        except Exception as exc:
+            print("Public order Telegram notify failed:", repr(exc))
+    return {"ok": True, "order_id": order_id}
+
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 ADMIN_ID = int(os.getenv("ADMIN_TELEGRAM_ID", "0") or "0")
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "")
