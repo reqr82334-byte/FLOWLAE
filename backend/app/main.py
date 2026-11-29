@@ -87,7 +87,7 @@ async def public_request(request: Request):
     lines.append("🧾 <b>Записи в системе:</b> " + ", ".join(f"#{i}" for i in saved_ids))
     if bot and ADMIN_ID:
         try:
-            await bot.send_message(ADMIN_ID, "\\n".join(lines), parse_mode="HTML")
+            await bot.send_message(ADMIN_ID, "\n".join(lines), parse_mode="HTML")
         except Exception as exc:
             print("Public order Telegram notify failed:", repr(exc))
     return {"ok": True, "order_id": saved_ids[0], "order_ids": saved_ids, "total": total}
