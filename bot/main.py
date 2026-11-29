@@ -34,10 +34,10 @@ async def webapp_data(m:Message):
         cart=payload.get("cart",[])
         lines=[f"🛍 Новая заявка из FLOWLAE Mini App",f"Имя: {payload.get('name','—')}",f"Контакт: {payload.get('contact','—')}",f"Telegram: @{user.username}" if user.username else f"Telegram ID: {user.id}"]
         if payload.get("note"): lines.append(f"Комментарий: {payload.get('note')}")
-        total=sum(int(item.get("price",0) or 0) for item in cart if isinstance(item,dict))
+        total=sum(int(item.get("price",0) or 0)*max(1,int(item.get("quantity",1) or 1)) for item in cart if isinstance(item,dict))
         lines.append(f"Итого по корзине: {total} ₽")
         for item in cart[:20]:
-            lines.append(f"• {item.get('title','Товар')} / {item.get('size','—')} — {item.get('price',0)} ₽")
+            lines.append(f"• {item.get('title','Товар')} / {item.get('size','—')} × {max(1,int(item.get('quantity',1) or 1))} — {int(item.get('price',0) or 0)*max(1,int(item.get('quantity',1) or 1))} ₽")
         lines.append("Пожалуйста, свяжитесь с клиентом для подтверждения заказа.")
         # Persist each cart line as a separate backend order when the API is reachable.
         saved_ids=[]
@@ -49,9 +49,9 @@ async def webapp_data(m:Message):
                     "contact":payload.get("contact","—"),
                     "product_name":item.get("title","Товар"),
                     "variant":item.get("size",""),
-                    "quantity":1,
+                    "quantity":max(1,int(item.get("quantity",1) or 1)),
                     "comment":payload.get("note",""),
-                    "total_rub":int(item.get("price",0) or 0)
+                    "total_rub":int(item.get("price",0) or 0)*max(1,int(item.get("quantity",1) or 1))
                 })
                 saved_ids.append(order.get("id"))
             except Exception as save_error:
