@@ -1,0 +1,380 @@
+[
+  {
+    "name": "Зип-худи England",
+    "category": "clothes",
+    "description": "Варианты: M-XL",
+    "price_rub": 3840,
+    "image_url": null,
+    "options": "{\"sizes\":[\"M-XL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Зип-худи England Black Edition",
+    "category": "clothes",
+    "description": "Варианты: S-2XL",
+    "price_rub": 3840,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-2XL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Бомбер Jaded London Red Edition",
+    "category": "clothes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 3590,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Кожаная куртка Rick Owens type",
+    "category": "clothes",
+    "description": "Варианты: M-2XL",
+    "price_rub": 3490,
+    "image_url": null,
+    "options": "{\"sizes\":[\"M-2XL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Кеды Rick Owens distressed high ss26",
+    "category": "shoes",
+    "description": "Варианты: 22.5-30.5 см",
+    "price_rub": 6199,
+    "image_url": null,
+    "options": "{\"sizes\":[\"22.5-30.5 см\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Кеды Rick Owens ramones distressed high white",
+    "category": "shoes",
+    "description": "Варианты: 22",
+    "price_rub": 4990,
+    "image_url": null,
+    "options": "{\"sizes\":[\"22\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Кожаная куртка Yohji Yamamoto Y3",
+    "category": "clothes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 4290,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Зип-худи Burberry",
+    "category": "clothes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 6099,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Широкие брюки Jaded London type",
+    "category": "clothes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 3370,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "(термо-рефлектив)",
+    "category": "clothes",
+    "description": "Варианты: S-3XL",
+    "price_rub": 12790,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-3XL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Кеды Giuseppe Zanotti",
+    "category": "shoes",
+    "description": "Варианты: 22.5-29см",
+    "price_rub": 8599,
+    "image_url": null,
+    "options": "{\"sizes\":[\"22.5-29см\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Бомбер зимний Balenciaga type faur fax y2k",
+    "category": "clothes",
+    "description": "Варианты: M-XXL (уточнять в личке)",
+    "price_rub": 4890,
+    "image_url": null,
+    "options": "{\"sizes\":[\"M-XXL (уточнять в личке)\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Rick Owens distressed high ss26",
+    "category": "shoes",
+    "description": "Варианты: 22.5-30 (уточнять в личке)",
+    "price_rub": 8190,
+    "image_url": null,
+    "options": "{\"sizes\":[\"22.5-30 (уточнять в личке)\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Кардиган Loro Piana всех цветов",
+    "category": "clothes",
+    "description": "Варианты: S-XL (уточнять в личке)",
+    "price_rub": 3090,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-XL (уточнять в личке)\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Меховой бомбер Balenciaga type",
+    "category": "clothes",
+    "description": "Варианты: S-XXL",
+    "price_rub": 4890,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-XXL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Меховой бомбер Balenciaga type",
+    "category": "clothes",
+    "description": "Варианты: S-XXL",
+    "price_rub": 4790,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-XXL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Меховой бомбер Rick Owens type",
+    "category": "clothes",
+    "description": "Варианты: S-XXL",
+    "price_rub": 4790,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-XXL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Часы наручные Vivienne Westwood Time Machine",
+    "category": "accessories",
+    "description": "Варианты: 34мм, 45мм",
+    "price_rub": 6799,
+    "image_url": null,
+    "options": "{\"sizes\":[\"34мм\",\"45мм\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Меховой бомбер Rick Owens type arichive 2026",
+    "category": "clothes",
+    "description": "Варианты: S-XXL",
+    "price_rub": 4490,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-XXL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Двухсторонний Меховой бомбер Rick Owens type",
+    "category": "clothes",
+    "description": "Варианты: S-XXL",
+    "price_rub": 5390,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-XXL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Зимний меховой бомбер Jaded London Zara type",
+    "category": "clothes",
+    "description": "Варианты: S-XXL",
+    "price_rub": 4899,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-XXL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Куртка Alaska x Rick Owens type y2k",
+    "category": "clothes",
+    "description": "Варианты: S-2XL",
+    "price_rub": 8990,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-2XL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Rick Owens type",
+    "category": "clothes",
+    "description": "Варианты: S-2XL",
+    "price_rub": 5560,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-2XL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Rick Owens x Moncler Amber Boots",
+    "category": "shoes",
+    "description": "Варианты: 23-30см",
+    "price_rub": 9790,
+    "image_url": null,
+    "options": "{\"sizes\":[\"23-30см\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Двухсторонняя куртка ERD type new 2026",
+    "category": "clothes",
+    "description": "Варианты: S-2XL",
+    "price_rub": 8390,
+    "image_url": null,
+    "options": "{\"sizes\":[\"S-2XL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Двухсторонний бомбер с мехом Balenciaga faur fax type new 2026",
+    "category": "clothes",
+    "description": "Варианты: Есть в наличии некоторые из размеров",
+    "price_rub": 5040,
+    "image_url": null,
+    "options": "{\"sizes\":[\"Есть в наличии некоторые из размеров\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Кеды No Faith Studios x dries van noten type 37-45",
+    "category": "shoes",
+    "description": "Варианты: 23.5-28.5см",
+    "price_rub": 3690,
+    "image_url": null,
+    "options": "{\"sizes\":[\"23.5-28.5см\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Кеды Lanvin Curb Premium",
+    "category": "shoes",
+    "description": "Варианты: 22.5-30см",
+    "price_rub": 7340,
+    "image_url": null,
+    "options": "{\"sizes\":[\"22.5-30см\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Зимняя куртка Balenciaga type faur fax",
+    "category": "clothes",
+    "description": "Варианты: M-XXL",
+    "price_rub": 5940,
+    "image_url": null,
+    "options": "{\"sizes\":[\"M-XXL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Кеды Li Ning Maison Margiela mm6 type",
+    "category": "shoes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 6840,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Двухсторонний бомбер Rick Owens type",
+    "category": "clothes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 5240,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Зимний бомбер Rick Owens type 2026",
+    "category": "clothes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 5240,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Зимний пуховик On Cloud 2026",
+    "category": "clothes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 5690,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Кеды Enfants Riches Deprimes archive",
+    "category": "shoes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 7140,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Меховой бомбер Balenciaga type",
+    "category": "clothes",
+    "description": "Варианты: M-XL",
+    "price_rub": 5340,
+    "image_url": null,
+    "options": "{\"sizes\":[\"M-XL\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Зип-худи England x Adidas new 2026",
+    "category": "clothes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 3740,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Зимние кеды Golden Goose Star с мехом new 2026",
+    "category": "shoes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 5240,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Зимние кеды No Faith Studios type new 2026",
+    "category": "shoes",
+    "description": "Варианты: 22.5-30 см",
+    "price_rub": 5640,
+    "image_url": null,
+    "options": "{\"sizes\":[\"22.5-30 см\"]}",
+    "is_active": true
+  },
+  {
+    "name": "Кеды Rick Owens Triple padded strap sneakers new 2026",
+    "category": "shoes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 5240,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Ботинки Balenciaga Strike new 2026",
+    "category": "shoes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 4670,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Кеды Maison Margiela Cuban Link new 2026",
+    "category": "shoes",
+    "description": "Размер и вариант уточняются при заказе.",
+    "price_rub": 6490,
+    "image_url": null,
+    "options": "{\"sizes\":[]}",
+    "is_active": true
+  },
+  {
+    "name": "Полу-ботинки Chrome Hearts new 2026",
+    "category": "shoes",
+    "description": "Варианты: 36-46",
+    "price_rub": 4340,
+    "image_url": null,
+    "options": "{\"sizes\":[\"36-46\"]}",
+    "is_active": true
+  }
+]
