@@ -8,6 +8,7 @@ load_dotenv()
 TOKEN=os.getenv("BOT_TOKEN","")
 ADMIN_ID=int(os.getenv("ADMIN_TELEGRAM_ID","0"))
 API=os.getenv("API_BASE_URL","http://127.0.0.1:8000").rstrip("/")
+if API and not API.startswith(("http://","https://")): API="https://"+API
 KEY=os.getenv("ADMIN_API_KEY","")
 MINIAPP_URL=os.getenv("MINIAPP_URL","https://reqr82334-byte.github.io/FLOWLAE/miniapp/")
 dp=Dispatcher()
